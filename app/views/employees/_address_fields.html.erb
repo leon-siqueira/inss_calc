@@ -1,0 +1,57 @@
+<%# Address fields partial (requirement 2.2.1) %>
+<div class="nested-fields border rounded p-3 mb-3" data-nested-form-target="item">
+  <div class="d-flex justify-content-between mb-2">
+    <h6>Endereço</h6>
+    <%= link_to "Remover", "#", class: "btn btn-sm btn-outline-danger",
+              data: { action: "click->nested-form#removeAssociation" } %>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <%= form.label :street, "Rua/Avenida", class: "form-label" %>
+      <%= form.text_field :street, class: "form-control", placeholder: "Nome da rua ou avenida" %>
+    </div>
+    <div class="col-md-3 mb-3">
+      <%= form.label :number, "Número", class: "form-label" %>
+      <%= form.text_field :number, class: "form-control", placeholder: "Número" %>
+    </div>
+    <div class="col-md-3 mb-3">
+      <%= form.label :neighborhood, "Bairro", class: "form-label" %>
+      <%= form.text_field :neighborhood, class: "form-control", placeholder: "Bairro" %>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <%= form.label :city, "Cidade", class: "form-label" %>
+      <%= form.text_field :city, class: "form-control", placeholder: "Cidade" %>
+    </div>
+    <div class="col-md-2 mb-3">
+      <%= form.label :state, "Estado", class: "form-label" %>
+      <%= form.select :state,
+                   [
+                     ["AC", "AC"], ["AL", "AL"], ["AP", "AP"], ["AM", "AM"], ["BA", "BA"],
+                     ["CE", "CE"], ["DF", "DF"], ["ES", "ES"], ["GO", "GO"], ["MA", "MA"],
+                     ["MT", "MT"], ["MS", "MS"], ["MG", "MG"], ["PA", "PA"], ["PB", "PB"],
+                     ["PR", "PR"], ["PE", "PE"], ["PI", "PI"], ["RJ", "RJ"], ["RN", "RN"],
+                     ["RS", "RS"], ["RO", "RO"], ["RR", "RR"], ["SC", "SC"], ["SP", "SP"],
+                     ["SE", "SE"], ["TO", "TO"]
+                   ],
+                   { include_blank: "UF" },
+                   { class: "form-select" } %>
+    </div>
+    <div class="col-md-4 mb-3">
+      <%= form.label :country, "País", class: "form-label" %>
+      <%= form.text_field :country, class: "form-control", value: "Brasil", placeholder: "País" %>
+    </div>
+    <div class="col-md-2 mb-3">
+      <%= form.label :zip, "CEP", class: "form-label" %>
+      <%= form.text_field :zip, class: "form-control", placeholder: "CEP" %>
+    </div>
+  </div>
+
+  <%# Hidden field for destroy %>
+  <div class="d-none">
+    <%= form.check_box :_destroy %>
+  </div>
+</div>

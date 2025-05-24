@@ -1,0 +1,45 @@
+<%# Individual employee row for the table %>
+<tr>
+  <td>
+    <%= link_to employee.name, employee_path(employee), data: { turbo_frame: "employee_modal" } %>
+  </td>
+  <td><%= l(employee.dob, format: "%d/%m/%Y") if employee.dob %></td>
+  <td><%= number_to_currency(employee.salary, unit: "R$ ", delimiter: ".", separator: ",") %></td>
+  <td><%= number_to_currency(employee.discount, unit: "R$ ", delimiter: ".", separator: ",") %></td>
+  <td>
+    <% if employee.documents.any? %>
+      <% employee.documents.each do |document| %>
+        <span class="badge bg-info text-dark">
+          <%= document.doc_type.upcase %>: <%= document.number %>
+        </span>
+      <% end %>
+    <% else %>
+      <span class="text-muted">Nenhum</span>
+    <% end %>
+  </td>
+  <td>
+    <% if employee.contacts.any? %>
+      <% employee.contacts.each do |contact| %>
+        <div>
+          <span class="badge bg-primary">
+            <i class="bi <%= contact_icon(contact.contact_type) %>"></i>
+            <%= truncate(contact.value, length: 15) %>
+          </span>
+        </div>
+      <% end %>
+    <% else %>
+      <span class="text-muted">Nenhum</span>
+    <% end %>
+  </td>
+  <td>
+    <div class="btn-group">
+      <%= link_to edit_employee_path(employee), class: "btn btn-sm btn-outline-primary", data: { turbo_frame: "employee_form" } do %>
+        <i class="bi bi-pencil"></i>
+      <% end %>
+
+      <%= link_to employee_path(employee), class: "btn btn-sm btn-outline-danger", data: {turbo_method: :delete, turbo_confirm: "Tem certeza que deseja excluir este funcionário?"} do %>
+        <i class="bi bi-trash"></i>
+      <% end %>
+    </div>
+  </td>
+</tr>

@@ -1,0 +1,26 @@
+<%# Document fields partial (requirement 2.2.1) %>
+<div class="nested-fields border rounded p-3 mb-3" data-nested-form-target="item">
+  <div class="d-flex justify-content-between mb-2">
+    <h6>Documento</h6>
+    <%= link_to "Remover", "#", class: "btn btn-sm btn-outline-danger",
+              data: { action: "click->nested-form#removeAssociation" } %>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <%= form.label :doc_type, "Tipo de Documento", class: "form-label" %>
+      <%= form.select :doc_type, Document.doc_types.keys.map { |k| [k.upcase, k] },
+                    { include_blank: "Selecione um tipo..." },
+                    { class: "form-select" } %>
+    </div>
+    <div class="col-md-6 mb-3">
+      <%= form.label :number, "Número", class: "form-label" %>
+      <%= form.text_field :number, class: "form-control", placeholder: "Número do documento" %>
+    </div>
+  </div>
+
+  <%# Hidden field for destroy %>
+  <div class="d-none">
+    <%= form.check_box :_destroy %>
+  </div>
+</div>

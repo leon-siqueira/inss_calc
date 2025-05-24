@@ -1,0 +1,50 @@
+<%# Main page as per requirement 1 %>
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Funcionários</h1>
+    <%# Add employee button as per requirement 1.2 %>
+    <%= link_to new_employee_path, class: "btn btn-primary", data: { turbo_frame: "employee_form" } do %>
+      <i class="bi bi-plus"></i> Adicionar Funcionário
+    <% end %>
+  </div>
+
+  <% if @employees.present? %>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Data de Nascimento</th>
+                <th>Salário</th>
+                <th>Desconto INSS</th>
+                <th>Documentos</th>
+                <th>Contatos</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <%= render partial: 'employee', collection: @employees %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <%# Pagination as per requirement 1.1 %>
+    <div class="d-flex justify-content-center mt-4">
+      <%= paginate @employees %>
+    </div>
+  <% else %>
+    <div class="alert alert-info">
+      Nenhum funcionário cadastrado. Clique em "Adicionar Funcionário" para começar.
+    </div>
+  <% end %>
+</div>
+
+<%# Turbo frame for employee modal as per requirement 3.1 %>
+<%= turbo_frame_tag "employee_modal" %>
+
+<%# Frame for employee form %>
+<%= turbo_frame_tag "employee_form" %>

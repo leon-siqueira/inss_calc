@@ -15,6 +15,11 @@ class Employee < ApplicationRecord
   has_many :addresses, dependent: :destroy
   has_many :contacts, dependent: :destroy
 
+  # Nested attributes for form (requirement 2.3)
+  accepts_nested_attributes_for :documents, allow_destroy: true, reject_if: :all_blank
+  accepts_nested_attributes_for :addresses, allow_destroy: true, reject_if: :all_blank
+  accepts_nested_attributes_for :contacts, allow_destroy: true, reject_if: :all_blank
+
   # Validations
   validates :name, presence: true
   validates :dob, presence: true
