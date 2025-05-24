@@ -59,6 +59,13 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  # Dummy data generation
+  gem "factory_bot_rails"
+  gem "faker" # For generating realistic fake data
+
+  # Debugging
+  gem "byebug"
 end
 
 group :development do
