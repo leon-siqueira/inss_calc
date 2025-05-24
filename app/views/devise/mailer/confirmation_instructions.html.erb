@@ -1,0 +1,19 @@
+<div class="card">
+  <div class="card-body">
+    <h4 class="card-title mb-4">Welcome to INSS Calc!</h4>
+
+    <p class="card-text">Hello <strong><%= @email %></strong>!</p>
+
+    <p class="card-text">Thank you for signing up. You can confirm your account email through the link below:</p>
+
+    <p class="my-4 text-center">
+      <%# We won't use this confirmation for now %>
+      <%#= link_to 'Confirm my account', confirmation_url(@resource, confirmation_token: @token), class: "btn btn-success" %>
+      <%= link_to 'Confirm my account', '#', class: "btn btn-success" %>
+    </p>
+
+    <div class="alert alert-info mt-3">
+      <p class="mb-0">If you did not create this account, please ignore this email.</p>
+    </div>
+  </div>
+</div>

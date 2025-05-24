@@ -1,0 +1,21 @@
+<div class="card">
+  <div class="card-body">
+    <h4 class="card-title mb-4">Account Locked</h4>
+
+    <p class="card-text">Hello <strong><%= @resource.email %></strong>!</p>
+
+    <div class="alert alert-warning">
+      <p class="mb-0">Your account has been locked due to an excessive number of unsuccessful sign in attempts.</p>
+    </div>
+
+    <p class="card-text mt-3">Click the link below to unlock your account:</p>
+
+    <p class="my-4 text-center">
+      <%#= por ora não será usado desbloqueio %>
+      <%#= link_to 'Unlock my account', unlock_url(@resource, unlock_token: @token), class: "btn btn-primary" %>
+      <%= link_to 'Unlock my account', '#', class: "btn btn-primary" %>
+    </p>
+
+    <p class="card-text mt-3">If you did not attempt to sign in, we recommend changing your password after unlocking your account.</p>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+<div class="card">
+  <div class="card-body">
+    <h4 class="card-title mb-4">Email Change Notification</h4>
+
+    <p class="card-text">Hello <strong><%= @email %></strong>!</p>
+
+    <% if @resource.try(:unconfirmed_email?) %>
+      <div class="alert">
+        <p class="mb-0">We're contacting you to notify you that your email is being changed to <strong><%= @resource.unconfirmed_email %></strong>.</p>
+      </div>
+      <p class="card-text mt-3">This change will take effect once the new email address is confirmed.</p>
+    <% else %>
+      <div class="alert alert-success">
+        <p class="mb-0">We're contacting you to notify you that your email has been changed to <strong><%= @resource.email %></strong>.</p>
+      </div>
+    <% end %>
+
+    <p class="card-text mt-3">If you did not request this change, please contact our support team immediately.</p>
+  </div>
+</div>
