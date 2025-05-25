@@ -3,26 +3,42 @@ class ReportsController < ApplicationController
 
   def index
     # Group employees data for different charts
+    all_employees = Employee.all.to_a
+
+    # Calculate count by department with a default for no employees
+    @employees_count = all_employees.size
+    @employees_with_documents_count = Employee.joins(:documents).distinct.count
+    @employees_with_contacts_count = Employee.joins(:contacts).distinct.count
 
     # Salary by age groups
-    age_groups = Employee.all.group_by { |e| calculate_age_group(e.dob) }
-    @salary_by_age = age_groups.transform_values { |employees| employees.sum(&:salary) / employees.size }
+    @salary_by_age = salary_by_age_group(all_employees)
 
-    # Salary by state
-    states = Employee.joins(:addresses)
-                    .select("employees.*, addresses.state")
-                    .where("addresses.state IS NOT NULL")
-
-    @salary_by_state = states.group_by { |e| e.state }
-                            .transform_values { |employees| employees.sum(&:salary) / employees.size }
+    @salary_by_state = salary_by_state
 
     # Discount by salary range
-    @employees_for_discount_chart = Employee.all.map do |e|
-      { salary: e.salary.to_f, discount: e.discount.to_f }
+    @employees_for_discount_chart = all_employees.map do |e|
+      { salary: e.salary, discount: e.discount }
+    end
+
+    # Add a placeholder if no data available
+    if @employees_for_discount_chart.empty?
+      @employees_for_discount_chart = [ { salary: 0, discount: 0 } ]
     end
   end
 
   private
+
+  def salary_by_age_group(employees)
+    age_groups = employees.group_by { |e| calculate_age_group(e.dob) }
+    salary_by_age = age_groups.transform_values { |employees| (employees.sum(&:salary) / employees.size).round(2) }
+
+    # Add a placeholder if no data available
+    if salary_by_age.empty?
+      salary_by_age = { "Sem dados" => 0 }
+    end
+
+    salary_by_age
+  end
 
   def calculate_age_group(dob)
     return "Desconhecido" unless dob
@@ -43,5 +59,23 @@ class ReportsController < ApplicationController
     else
       "Acima de 60 anos"
     end
+  end
+
+  def salary_by_state
+    # Group employees by state and calculate average salary
+
+    employee_with_state = Employee.joins(:addresses)
+                                  .select("employees.salary, addresses.state")
+                                  .where("addresses.state IS NOT NULL")
+
+    result = employee_with_state.group_by { |e| e.state }
+                                .transform_values { |employees| (employees.sum(&:salary) / employees.size).round(2) }
+
+    # Add a placeholder if no data available
+    if result.empty?
+      result = { "Sem dados" => 0 }
+    end
+
+    result
   end
 end

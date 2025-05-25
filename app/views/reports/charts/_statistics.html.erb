@@ -1,0 +1,53 @@
+<div class="col-md-6 mb-4 w-100 h-100">
+  <div class="card shadow-sm h-100">
+    <div class="card-header bg-warning text-dark">
+      <h5 class="card-title mb-0">Estatísticas de Desconto do INSS</h5>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Estatística</th>
+              <th class="text-end">Valor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Total de Funcionários</td>
+              <td class="text-end"><%= total_employees %></td>
+            </tr>
+            <tr>
+              <td>Média Salarial</td>
+              <td class="text-end"><%= number_to_currency(avg_salary, unit: "R$ ", separator: ",", delimiter: ".") %></td>
+            </tr>
+            <tr>
+              <td>Média de Desconto</td>
+              <td class="text-end"><%= number_to_currency(avg_discount, unit: "R$ ", separator: ",", delimiter: ".") %></td>
+            </tr>
+            <tr>
+              <td>Maior Salário</td>
+              <td class="text-end"><%= number_to_currency(max_salary, unit: "R$ ", separator: ",", delimiter: ".") %></td>
+            </tr>
+            <tr>
+              <td>Maior Desconto</td>
+              <td class="text-end"><%= number_to_currency(max_discount, unit: "R$ ", separator: ",", delimiter: ".") %></td>
+            </tr>
+            <tr>
+              <td>Menor Salário</td>
+              <td class="text-end"><%= number_to_currency(min_salary, unit: "R$ ", separator: ",", delimiter: ".") %></td>
+            </tr>
+            <tr>
+              <td>Menor Desconto</td>
+              <td class="text-end"><%= number_to_currency(min_discount, unit: "R$ ", separator: ",", delimiter: ".") %></td>
+            </tr>
+            <tr>
+              <td>% Média de Desconto</td>
+              <td class="text-end"><%= number_to_percentage(avg_percentage, precision: 2) %></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

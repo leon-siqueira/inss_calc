@@ -14,6 +14,8 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   root "employees#index"
 
+  resources :reports, only: [ :index ]
+
   resources :employees do
     collection do
       post :calculate_discount

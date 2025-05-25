@@ -1,0 +1,30 @@
+<div class="col-12">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h5 class="card-title mb-0">Progressão do Desconto de INSS por Faixa Salarial</h5>
+    </div>
+    <div class="card-body">
+      <%= line_chart discount_data,
+          xtitle: "Salário (R$)",
+          ytitle: "Desconto INSS (%)",
+          xmin: 1000,
+          xmax: discount_data.keys.max,
+          thousands: ".",
+          decimal: ",",
+          prefix: "%",
+          colors: ["#8A2BE2"],
+          points: false,
+          curve: false,
+          empty: "Sem dados disponíveis",
+          library: {
+            plugins: {
+              title: { display: true, text: "Simulação de desconto INSS por salário" },
+            }
+          }
+      %>
+      <div class="text-center mt-3 text-muted">
+        <small>Gráfico de simulação baseado nas faixas de contribuição do INSS vigentes em 2024</small>
+      </div>
+    </div>
+  </div>
+</div>

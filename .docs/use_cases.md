@@ -26,7 +26,7 @@
   4.1. Will have insights on:
     - salary x employee age
     - salary x employee state
-    - discount x salary
+    - salary x discount
 
 ## *Rules for InssDiscount
 

@@ -1,0 +1,42 @@
+<% content_for :title, "Relatórios | INSS Calculator" %>
+
+<div class="mb-4">
+  <div class="d-flex justify-content-between align-items-center">
+    <div>
+      <h1 class="mb-3">Relatórios e Análises</h1>
+      <p class="lead">Visualize dados estatísticos sobre os funcionários e descontos do INSS.</p>
+    </div>
+  </div>
+</div>
+
+<%= render partial: 'reports/charts/report_nav' %>
+
+<div id="salary-by-age" class="row mb-4">
+  <%= render partial: 'reports/charts/salary_by_age', locals: { salary_data: @salary_by_age } %>
+  <%= render partial: 'reports/charts/salary_by_state', locals: { salary_data: @salary_by_state } %>
+</div>
+
+<div id="discount-vs-salary" class="row mb-4">
+  <%= render partial: 'reports/charts/discount_vs_salary', locals: { chart_data: @employees_for_discount_chart.map { |e| [e[:salary], e[:discount]] } } %>
+</div>
+
+<%
+  # Calculate statistics and tiers once for all partials
+  tier_data = calculate_salary_tiers(@employees_for_discount_chart)
+  stats = calculate_statistics(@employees_for_discount_chart)
+  total_employees = stats[:total_employees]
+%>
+
+<div class="row mb-4">
+  <div id="salary-tiers" class="col-lg-6 mb-sm-4">
+    <%= render partial: 'reports/charts/salary_tiers', locals: { tier_data: tier_data, total_employees: total_employees } %>
+  </div>
+
+  <div id="statistics" class="col-lg-6 mb-sm-4">
+    <%= render partial: 'reports/charts/statistics', locals: stats %>
+  </div>
+</div>
+
+<div id="discount-progression" class="row mb-4">
+  <%= render partial: 'reports/charts/discount_progression', locals: { discount_data: calculate_discount_progression } %>
+</div>

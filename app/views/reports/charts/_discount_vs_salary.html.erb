@@ -1,0 +1,25 @@
+<div class="col-12 w-100">
+  <div class="card shadow-sm">
+    <div class="card-header bg-danger text-white">
+      <h5 class="card-title mb-0">Desconto do INSS em Relação ao Salário</h5>
+    </div>
+    <div class="card-body">
+      <%= scatter_chart chart_data,
+          xtitle: "Salário (R$)",
+          ytitle: "Desconto INSS (%)",
+          xmin: Employee.min_salary - 200,
+          xmax: Employee.max_salary + 200,
+          thousands: ".",
+          decimal: ",",
+          prefix: "R$ ",
+          colors: ["#FF6384"],
+          empty: "Sem dados disponíveis",
+          library: {
+            plugins: {
+              title: { display: true, text: "Relação Salário x Desconto" },
+            }
+          }
+      %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+<div class="col-md-6 mb-4">
+  <div class="card shadow-sm h-100">
+    <div class="card-header bg-primary text-white">
+      <h5 class="card-title mb-0">Média Salarial por Faixa Etária</h5>
+    </div>
+    <div class="card-body">
+      <%= column_chart salary_data,
+          suffix: " R$",
+          thousands: ".",
+          decimal: ",",
+          colors: ["#36A2EB"],
+          empty: "Sem dados disponíveis",
+          library: {
+            plugins: {
+              title: { display: true, text: "Distribuição por idade" },
+              legend: { display: false }
+            }
+          }
+      %>
+    </div>
+  </div>
+</div>

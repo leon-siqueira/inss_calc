@@ -1,0 +1,22 @@
+<div class="col-md-6 mb-4 w-100 h-100">
+  <div class="card shadow-sm h-100">
+    <div class="card-header bg-info text-white">
+      <h5 class="card-title mb-0">Percentual de Funcionários por Faixa Salarial</h5>
+    </div>
+    <div class="card-body d-flex justify-content-center align-items-center">
+      <%= pie_chart tier_data,
+          donut: true,
+          colors: ["#FF6384", "#36A2EB", "#FFCE56", "#4BC0C0", "#9966FF"],
+          empty: "Sem dados disponíveis",
+          library: {
+            plugins: {
+              title: { display: true, text: "Distribuição por faixas de contribuição INSS" },
+              legend: {
+                display: true,
+              }
+            }
+          }
+      %>
+    </div>
+  </div>
+</div>

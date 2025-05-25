@@ -15,6 +15,9 @@ class Employee < ApplicationRecord
   has_many :addresses, dependent: :destroy
   has_many :contacts, dependent: :destroy
 
+  scope :max_salary, -> { maximum(:salary) }
+  scope :min_salary, -> { minimum(:salary) }
+
   # Nested attributes for form (requirement 2.3)
   accepts_nested_attributes_for :documents, allow_destroy: true, reject_if: :all_blank
   accepts_nested_attributes_for :addresses, allow_destroy: true, reject_if: :all_blank

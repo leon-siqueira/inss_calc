@@ -1,0 +1,22 @@
+<div class="col-md-6 mb-4" id="salary-by-state">
+  <div class="card shadow-sm h-100">
+    <div class="card-header bg-success text-white">
+      <h5 class="card-title mb-0">Média Salarial por Estado</h5>
+    </div>
+    <div class="card-body">
+      <%= bar_chart salary_data,
+          suffix: " R$",
+          thousands: ".",
+          decimal: ",",
+          colors: ["#4BC0C0"],
+          empty: "Sem dados disponíveis",
+          library: {
+            plugins: {
+              title: { display: true, text: "Distribuição por estado" },
+              legend: { display: false }
+            }
+          }
+      %>
+    </div>
+  </div>
+</div>
