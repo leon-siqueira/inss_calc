@@ -22,7 +22,7 @@ module InssDiscount
     return BigDecimal("0") if salary_bd <= BigDecimal("0")
 
     # If salary exceeds the maximum limit, apply the ceiling
-    
+
     return MAX_CONTRIBUTION if salary_bd > SALARY_RANGES.last[:limit]
 
     total_discount = BigDecimal("0")
