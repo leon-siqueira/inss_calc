@@ -1,5 +1,7 @@
 module ReportsHelper
   def calculate_salary_tiers(employees_data)
+    return {} if employees_data.empty?
+
     tier1 = employees_data.count { |e| e[:salary] <= 1412.00 }
     tier2 = employees_data.count { |e| e[:salary] > 1412.00 && e[:salary] <= 2666.68 }
     tier3 = employees_data.count { |e| e[:salary] > 2666.68 && e[:salary] <= 4000.03 }
@@ -17,8 +19,9 @@ module ReportsHelper
 
   def calculate_discount_progression
     # Create a simulation of salary ranges and their respective discounts
-
-    salary_range = (1000..Employee.max_salary).step(500).to_a
+    max_salary = Employee.max_salary.is_a?(BigDecimal) ? Employee.max_salary : 10000
+    max_salary = max_salary > 10000 ? max_salary : 10000
+    salary_range = (1000..max_salary).step(250).to_a
     discount_data = {}
 
     salary_range.each do |salary|

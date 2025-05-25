@@ -1,5 +1,5 @@
 <%# Employee form partial as per requirement 2 %>
-<%= form_with(model: employee, data: { controller: "nested-form salary-calculator", salary_calculator_url_value: calculate_discount_employees_path }) do |form| %>
+<%= form_with(model: employee, class: "my-3", data: { controller: "nested-form salary-calculator", salary_calculator_url_value: calculate_discount_employees_path }) do |form| %>
   <% if employee.errors.any? %>
     <div class="alert alert-danger">
       <h2><%= pluralize(employee.errors.count, "erro") %> impediram este funcionário de ser salvo:</h2>
@@ -117,6 +117,6 @@
 
   <div class="d-flex justify-content-between mt-4">
     <%= link_to "Cancelar", employees_path, class: "btn btn-secondary" %>
-    <%= form.submit "Salvar Funcionário", class: "btn btn-primary" %>
+    <%= form.submit "Salvar", class: "btn btn-primary" %>
   </div>
 <% end %>

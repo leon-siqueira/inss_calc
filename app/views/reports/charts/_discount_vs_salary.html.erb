@@ -4,11 +4,13 @@
       <h5 class="card-title mb-0">Desconto do INSS em Relação ao Salário</h5>
     </div>
     <div class="card-body">
+      <% xmin = Employee.min_salary.is_a?(BigDecimal) ? Employee.min_salary : 200 %>
+      <% xmax = Employee.max_salary.is_a?(BigDecimal) ? Employee.max_salary : -200 %>
       <%= scatter_chart chart_data,
           xtitle: "Salário (R$)",
           ytitle: "Desconto INSS (%)",
-          xmin: Employee.min_salary - 200,
-          xmax: Employee.max_salary + 200,
+          xmin: xmin.to_i - 200,
+          xmax: xmax.to_i + 200,
           thousands: ".",
           decimal: ",",
           prefix: "R$ ",

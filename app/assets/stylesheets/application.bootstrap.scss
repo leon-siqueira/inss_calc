@@ -1,2 +1,11 @@
 @import 'bootstrap/scss/bootstrap';
 @import 'bootstrap-icons/font/bootstrap-icons';
+
+#turbo-notifications {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  margin: 1rem !important;
+  z-index: 1056 !important;
+  width: 300px !important;
+}

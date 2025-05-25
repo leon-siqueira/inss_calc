@@ -37,7 +37,11 @@ class EmployeesController < ApplicationController
         CalculateInssDiscountJob.perform_later(@employee)
 
         format.html { redirect_to employees_path, notice: "Funcionário criado com sucesso." }
-        format.turbo_stream { flash.now[:notice] = "Funcionário criado com sucesso." }
+        format.turbo_stream do
+          @close = true
+          @notification = { type: "success", message: "Funcionário criado com sucesso." }
+          render :new, status: :created
+        end
       else
         format.html { render :new, status: :unprocessable_entity }
         format.turbo_stream { render :new, status: :unprocessable_entity }
@@ -52,10 +56,17 @@ class EmployeesController < ApplicationController
         CalculateInssDiscountJob.perform_later(@employee)
 
         format.html { redirect_to employees_path, notice: "Funcionário atualizado com sucesso." }
-        format.turbo_stream { flash.now[:notice] = "Funcionário atualizado com sucesso." }
+        format.turbo_stream do
+          @has_employee_changed = @employee.saved_changes?
+          @close = true
+          @notification = { type: :success, message: "Funcionário atualizado com sucesso." }
+          render :edit, status: :ok
+        end
       else
         format.html { render :edit, status: :unprocessable_entity }
-        format.turbo_stream { render :edit, status: :unprocessable_entity }
+        format.turbo_stream do
+          render :edit, status: :unprocessable_entity
+        end
       end
     end
   end
@@ -84,7 +95,10 @@ class EmployeesController < ApplicationController
 
     respond_to do |format|
       format.html { redirect_to employees_path, notice: "Recálculo do desconto INSS iniciado." }
-      format.turbo_stream { flash.now[:notice] = "Recálculo do desconto INSS iniciado." }
+      format.turbo_stream do
+        @notification = { type: :info, message: "Recálculo do desconto INSS requisitado." }
+        render :recalculate, status: :ok
+      end
     end
   end
 

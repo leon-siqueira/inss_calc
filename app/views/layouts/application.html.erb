@@ -70,5 +70,7 @@
       <% if alert %><div class="alert alert-danger"><%= alert %></div><% end %>
       <%= yield %>
     </div>
+
+    <%= turbo_frame_tag "turbo-notifications" %>
   </body>
 </html>
