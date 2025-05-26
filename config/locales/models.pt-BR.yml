@@ -1,0 +1,36 @@
+pt-BR:
+  activerecord:
+    models:
+      employee:
+        one: Funcionário
+        other: Funcionários
+    attributes:
+      employee:
+        name: Nome
+        dob: Data de nascimento
+        salary: Salário
+        discount: Desconto
+        addresses: Endereços
+        contacts: Contatos
+      employee/addresses:
+        street: Rua
+        number: Número
+        neighborhood: Bairro
+        city: Cidade
+        state: Estado
+        country: País
+        zip: CEP
+      employee/contacts:
+        contact_type: Tipo de contato
+        value: Valor
+  enums:
+    contact_type:
+      phone: Telefone
+      email: E-mail
+      whatsapp: WhatsApp
+      other: Outro
+    doc_type:
+      cpf: CPF
+      cnpj: CNPJ
+      rg: RG
+      other: Outro

@@ -19,8 +19,13 @@ if Employee.count.zero?
 
   # Create 10 employees with all associations
   10.times do |i|
+    employee = FactoryBot.create(:employee_with_all_associations, :true_discount, name: names.sample)
+    puts "Funcionário criado: #{employee.name} com documentos, endereço e contatos, e desconto calculado corretamente."
+  end
+
+  3.times do |i|
     employee = FactoryBot.create(:employee_with_all_associations, name: names.sample)
-    puts "Funcionário criado: #{employee.name} com documentos, endereço e contatos"
+    puts "Funcionário adicional criado: #{employee.name} com todos os dados associados. Descontos aleatórios."
   end
 
   # Create a specific Brazilian employee for demo purposes

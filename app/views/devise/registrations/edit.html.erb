@@ -2,7 +2,7 @@
   <div class="col-md-8 col-lg-6">
     <div class="card shadow mb-4">
       <div class="card-header bg-primary text-white">
-        <h2 class="mb-0">Edit <%= resource_name.to_s.humanize %></h2>
+        <h2 class="mb-0">Editar Usuário</h2>
       </div>
       <div class="card-body">
         <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
@@ -40,7 +40,7 @@
           </div>
 
           <div class="d-grid gap-2">
-            <%= f.submit "Update", class: "btn btn-primary" %>
+            <%= f.submit "Salvar", class: "btn btn-primary" %>
           </div>
         <% end %>
       </div>
@@ -48,16 +48,16 @@
 
     <div class="card shadow border-danger">
       <div class="card-header bg-danger text-white">
-        <h3 class="mb-0 h5">Cancel my account</h3>
+        <h3 class="mb-0 h5">Cancelar minha conta</h3>
       </div>
       <div class="card-body">
-        <p>Unhappy with your account?</p>
-        <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete, class: "btn btn-danger" %>
+        <p>Insatisfeito com sua conta?</p>
+        <%= button_to "Cancelar minha conta", registration_path(resource_name), data: { confirm: "Você tem certeza?", turbo_confirm: "Você tem certeza?" }, method: :delete, class: "btn btn-danger" %>
       </div>
     </div>
 
     <div class="mt-3">
-      <%= link_to "Back", :back, class: "btn btn-outline-secondary" %>
+      <%= link_to "Voltar", :back, class: "btn btn-outline-secondary" %>
     </div>
   </div>
 </div>

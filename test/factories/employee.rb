@@ -15,6 +15,10 @@ FactoryBot.define do
 
     discount { (salary * rand(0.08..0.14)).round(2) }
 
+    trait :true_discount do
+      discount { InssDiscount.calculate(salary) }
+    end
+
     trait :with_documents do
       after(:create) do |employee|
         create(:document, :rg, employee: employee)

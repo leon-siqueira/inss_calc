@@ -9,7 +9,7 @@
   <div class="row">
     <div class="col-md-5 mb-3">
       <%= form.label :contact_type, "Tipo de Contato", class: "form-label" %>
-      <%= form.select :contact_type, Contact.contact_types.keys.map { |k| [k.capitalize, k] },
+      <%= form.select :contact_type, Contact.contact_types.keys.map { |k| [t("enums.contact_type.#{k}"), k] },
                     { include_blank: "Selecione um tipo..." },
                     { class: "form-select" } %>
     </div>

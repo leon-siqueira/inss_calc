@@ -1,22 +1,8 @@
-<%# Edit employee view %>
+<%# Edit employee view using reusable modal %>
 <% if @employee.errors.any? %>
   <%= turbo_stream.replace "employee_form" do %>
-    <%= turbo_frame_tag "employee_form" do %>
-      <div class="modal fade show" style="display: block; background-color: rgba(0, 0, 0, 0.5);" tabindex="-1" role="dialog">
-        <div class="modal-dialog modal-lg" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h1>Editar Funcionário</h1>
-              <%= link_to employees_path, class: "btn btn-outline-secondary" do %>
-                <i class="bi bi-x-lg"></i>
-              <% end %>
-            </div>
-            <div class="container">
-              <%= render "form", employee: @employee %>
-            </div>
-          </div>
-        </div>
-      </div>
+    <%= render_turbo_modal "employee_form", "Editar Funcionário" do %>
+      <%= render "form", employee: @employee %>
     <% end %>
   <% end %>
 <% end %>
