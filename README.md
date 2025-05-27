@@ -35,14 +35,15 @@ root@containerid:/app# rails db:reset
 ```
 
 **4-** Acesse o aplicativo no seu [`localhost:3000`](http://localhost:3000)
+
 **5-** Aproveite ✨
 
 ---
 
 ## O que tem de especial nesse projeto?
 
-1. 💎 **Muito Rails:** O que há de melhor no framework, aplicado de acordo com as recomendações mais atuais de boas práticas está aqui: helpers, bastante modularização, I18n, jobs, padronização.
-2. 🐋 **Ambiente Dockerizado:** Nada de dor de cabeça na hora de desenvolver e testar em outro canto, sem desculpas de  "na minha máquina funciona". Seguindo os passos listados acima, dá para desenvolver em qualquer ambiente.
+1. 💎 **Muito Rails:** O que há de melhor no framework está aqui: helpers, bastante modularização, I18n, jobs, padronização, etc. Tudo aplicado de acordo com as recomendações mais atuais de boas práticas.
+2. 🐋 **Ambiente Dockerizado:** Nada de dor de cabeça na hora de desenvolver e testar em outro canto. Sem desculpas de  "na minha máquina funciona". Seguindo os passos listados acima, dá para desenvolver em qualquer ambiente.
 3. 📱 **Responsividade:** As views foram testadas para não quebrarem e trazerem uma experiência agradável em diferentes tamanhos de tela.
 4. ⚡ **Hotwire até dizer *chega!*** Uma das features mais legais é a interatividade de cada página, que dá um aspecto fluído e moderno ao app. Tudo desenvolvido em tempo recorde graças à dupla Turbo 🤝 Stimulus.
 
