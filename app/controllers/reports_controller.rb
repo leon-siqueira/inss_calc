@@ -24,7 +24,7 @@ class ReportsController < ApplicationController
   private
 
   def salary_by_age_group(employees)
-    age_groups = employees.group_by { |e| calculate_age_group(e.dob) }
+    age_groups = employees.sort_by(&:dob).reverse.group_by { |e| calculate_age_group(e.dob) }
     salary_by_age = age_groups.transform_values { |employees| (employees.sum(&:salary) / employees.size).round(2) }
 
     salary_by_age
