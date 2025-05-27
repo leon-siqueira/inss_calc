@@ -1,0 +1,7 @@
+pt-BR:
+  views:
+    pagination:
+      previous: "<i class=\"bi bi-arrow-left \"></i>"
+      next: "<i class=\"bi bi-arrow-right\"></i>"
+      first: "<i class=\"bi bi-arrow-bar-left\"></i>"
+      last: "<i class=\"bi bi-arrow-bar-right\"></i>"
