@@ -24,8 +24,24 @@ class ReportsController < ApplicationController
   private
 
   def salary_by_age_group(employees)
-    age_groups = employees.sort_by(&:dob).reverse.group_by { |e| calculate_age_group(e.dob) }
-    salary_by_age = age_groups.transform_values { |employees| (employees.sum(&:salary) / employees.size).round(2) }
+    # Define age groups in the correct order
+    ordered_age_groups = [
+      "Até 20 anos",
+      "21-30 anos",
+      "31-40 anos",
+      "41-50 anos",
+      "51-60 anos",
+      "60+ anos"
+    ]
+
+    # Group employees by age
+    age_groups = employees.group_by { |e| calculate_age_group(e.dob) }
+
+    # Create result with all age groups, calculating average salary where data exists
+    salary_by_age = ordered_age_groups.each_with_object({}) do |group, result|
+      group_employees = age_groups[group] || []
+      result[group] = group_employees.empty? ? 0 : (group_employees.sum(&:salary) / group_employees.size).round(2)
+    end
 
     salary_by_age
   end
@@ -47,7 +63,7 @@ class ReportsController < ApplicationController
     when 51..60
       "51-60 anos"
     else
-      "Acima de 60 anos"
+      "60+ anos"
     end
   end
 
