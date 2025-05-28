@@ -37,7 +37,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.dev
-    command: "yarn; yarn watch:css"
+    command: "yarn; yarn build:css; yarn watch:css"
     volumes:
       - .:/app
       - bundle_cache:/usr/local/bundle
